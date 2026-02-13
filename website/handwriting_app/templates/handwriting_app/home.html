@@ -1,0 +1,189 @@
+{% extends 'handwriting_app/base.html' %}
+
+{% block content %}
+<div class="container">
+    <!-- Главный заголовок -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-4 fw-bold">
+                <span class="text-primary">Распознай</span> рукописный текст
+            </h1>
+            <p class="lead text-muted mb-4">
+                Загрузи фото с рукописным текстом, и нейросеть превратит его в цифровую заметку!
+            </p>
+            
+            {% if not user.is_authenticated %}
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4 me-sm-3">
+                        🚀 Начать бесплатно
+                    </a>
+                </div>
+            {% else %}
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
+                    <a href="{% url 'dashboard' %}" class="btn btn-success btn-lg px-4">
+                        📝 Перейти в панель управления
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Как это работает (3 шага) -->
+    <div class="row mt-5 pt-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Как это работает</h2>
+            <p class="text-muted">Всего 3 простых шага</p>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="display-1 text-primary mb-3">1️⃣</div>
+                    <h4 class="card-title">Загрузи фото</h4>
+                    <p class="card-text text-muted">
+                        Сфотографируй рукописный текст или выбери готовое изображение на компьютере
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="display-1 text-primary mb-3">2️⃣</div>
+                    <h4 class="card-title">Нейросеть распознает</h4>
+                    <p class="card-text text-muted">
+                        Искусственный интеллект проанализирует каждую букву и превратит её в текст
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="display-1 text-primary mb-3">3️⃣</div>
+                    <h4 class="card-title">Редактируй и сохраняй</h4>
+                    <p class="card-text text-muted">
+                        Исправь ошибки, если нужно, и сохрани заметку в своем профиле
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- О технологии -->
+    <div class="row mt-5 pt-5">
+        <div class="col-lg-6 mb-4">
+            <div class="bg-light p-4 rounded-3 h-100">
+                <h3 class="fw-bold mb-3">🧠 Как это работает внутри?</h3>
+                <p class="text-muted">
+                    Мы используем нейросеть, обученную на датасете русских рукописных букв. 
+                    Модель просмотрела тысячи примеров и научилась распознавать разные почерки!
+                </p>
+                <ul class="list-unstyled">
+                    <li class="mb-2">✅ Более <strong>100 000</strong> изображений для обучения</li>
+                    <li class="mb-2">✅ Поддержка русского алфавита</li>
+                    <li class="mb-2">✅ Работает с разными почерками</li>
+                    <li class="mb-2">✅ Точность более 85% на тестовых данных</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="bg-primary text-white p-4 rounded-3 h-100">
+                <h3 class="fw-bold mb-3">✨ Советы для лучшего результата</h3>
+                <ol class="mb-0">
+                    <li class="mb-2">Используй <strong>хорошее освещение</strong> при фотосъёмке</li>
+                    <li class="mb-2">Текст должен быть на <strong>контрастном фоне</strong> (лучше на белом)</li>
+                    <li class="mb-2">Старайся <strong>не наклонять</strong> камеру</li>
+                    <li class="mb-2">Пиши <strong>разборчиво</strong> и не слишком мелко</li>
+                    <li class="mb-2">Обрезай фото так, чтобы был виден только текст</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Примеры -->
+    <div class="row mt-5 pt-3">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Примеры распознавания</h2>
+            <p class="text-muted">Как наша модель справляется с разными почерками</p>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <p class="mb-1"><strong>Исходный текст:</strong></p>
+                        <p class="font-monospace">Привет, мир!</p>
+                    </div>
+                    <div class="p-3 bg-success bg-opacity-10 rounded">
+                        <p class="mb-1 text-success"><strong>Распознано:</strong></p>
+                        <p class="font-monospace">Привет, мир!</p>
+                        <span class="badge bg-success">✓ Идеально</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <p class="mb-1"><strong>Исходный текст:</strong></p>
+                        <p class="font-monospace">Искусственный интеллект</p>
+                    </div>
+                    <div class="p-3 bg-warning bg-opacity-10 rounded">
+                        <p class="mb-1 text-warning"><strong>Распознано:</strong></p>
+                        <p class="font-monospace">Искуственый интелект</p>
+                        <span class="badge bg-warning">⚠ Нужна проверка</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Призыв к действию -->
+    <div class="row mt-5 pt-3 mb-5">
+        <div class="col-12">
+            <div class="bg-dark text-white p-5 rounded-4 text-center">
+                <h2 class="fw-bold mb-3">Готов попробовать?</h2>
+                <p class="lead mb-4">
+                    {% if not user.is_authenticated %}
+                        Зарегистрируйся прямо сейчас и начни использовать нейросеть!
+                    {% else %}
+                        Перейди в панель управления и загрузи первое изображение!
+                    {% endif %}
+                </p>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-5 py-3">
+                        Зарегистрироваться →
+                    </a>
+                {% else %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-success btn-lg px-5 py-3">
+                        Перейти к загрузке →
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Немного стилей для красоты -->
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .display-1 {
+        font-size: 4rem;
+        line-height: 1.2;
+    }
+    .bg-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    }
+</style>
+{% endblock %}

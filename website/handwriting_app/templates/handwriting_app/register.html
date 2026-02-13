@@ -1,0 +1,210 @@
+{% extends 'handwriting_app/base.html' %}
+
+{% block title %}Регистрация - Рукописный OCR{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <!-- Карточка с формой регистрации -->
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">📝 Создать аккаунт</h3>
+                    <p class="mb-0 mt-2 small">Присоединяйся к нам и начни использовать нейросеть!</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- Отображение ошибок формы -->
+                    {% if form.errors %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>❌ Ошибка!</strong> Пожалуйста, исправьте следующие ошибки:
+                            <ul class="mb-0 mt-2">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <li>{{ field.label }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                                {% for error in form.non_field_errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endif %}
+
+                    <!-- Форма регистрации -->
+                    <form method="POST" action="{% url 'register' %}">
+                        {% csrf_token %}
+                        
+                        <!-- Поле: Имя пользователя -->
+                        <div class="mb-3">
+                            <label for="{{ form.username.id_for_label }}" class="form-label fw-bold">
+                                👤 Имя пользователя
+                            </label>
+                            <input type="text" 
+                                   name="{{ form.username.name }}"
+                                   id="{{ form.username.id_for_label }}"
+                                   class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                   placeholder="Придумайте имя пользователя"
+                                   value="{{ form.username.value|default:'' }}"
+                                   required>
+                            {% if form.username.help_text %}
+                                <div class="form-text text-muted small">
+                                    {{ form.username.help_text }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Поле: Email -->
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">
+                                📧 Email
+                            </label>
+                            <input type="email" 
+                                   name="{{ form.email.name }}"
+                                   id="{{ form.email.id_for_label }}"
+                                   class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                   placeholder="Введите ваш email"
+                                   value="{{ form.email.value|default:'' }}"
+                                   required>
+                            <div class="form-text text-muted small">
+                                Мы не передаем email третьим лицам
+                            </div>
+                        </div>
+
+                        <!-- Поле: Пароль -->
+                        <div class="mb-3">
+                            <label for="{{ form.password1.id_for_label }}" class="form-label fw-bold">
+                                🔒 Пароль
+                            </label>
+                            <input type="password" 
+                                   name="{{ form.password1.name }}"
+                                   id="{{ form.password1.id_for_label }}"
+                                   class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                                   placeholder="Придумайте надежный пароль"
+                                   required>
+                            {% if form.password1.help_text %}
+                                <div class="form-text text-muted small">
+                                    <ul class="mb-0 ps-3">
+                                        <li>Пароль не должен быть слишком простым</li>
+                                        <li>Минимум 8 символов</li>
+                                        <li>Не должен состоять только из цифр</li>
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Поле: Подтверждение пароля -->
+                        <div class="mb-4">
+                            <label for="{{ form.password2.id_for_label }}" class="form-label fw-bold">
+                                🔐 Подтверждение пароля
+                            </label>
+                            <input type="password" 
+                                   name="{{ form.password2.name }}"
+                                   id="{{ form.password2.id_for_label }}"
+                                   class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                                   placeholder="Введите пароль еще раз"
+                                   required>
+                            <div class="form-text text-muted small">
+                                Введите тот же пароль для подтверждения
+                            </div>
+                        </div>
+
+                        <!-- Кнопка отправки -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                🚀 Зарегистрироваться
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <div class="small">
+                        Уже есть аккаунт? 
+                        <a href="{% url 'login' %}" class="text-primary fw-bold">Войдите здесь</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">✨ Что вы получите:</h5>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">✓ 📸 Загрузка фотографий</li>
+                                        <li class="mb-2">✓ 🤖 Распознавание текста</li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">✓ ✏️ Редактирование заметок</li>
+                                        <li class="mb-2">✓ 💾 Сохранение в профиле</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Дополнительные стили -->
+<style>
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border-bottom: 0;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        transition: transform 0.2s;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .alert {
+        border-radius: 10px;
+    }
+    
+    .invalid-feedback {
+        display: block;
+    }
+    
+    .form-text ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    
+    .form-text ul li {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 0.25rem;
+    }
+    
+    .form-text ul li:before {
+        content: "•";
+        margin-right: 0.5rem;
+    }
+</style>
+
+{% endblock %}

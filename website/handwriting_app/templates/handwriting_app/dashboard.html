@@ -1,0 +1,67 @@
+{% extends 'handwriting_app/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Загрузите изображение</h2>
+        
+        <form method="POST" enctype="multipart/form-data" class="mb-4">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="id_original_image" class="form-label">Выберите изображение с рукописным текстом:</label>
+                {{ form.original_image }}
+                <div class="form-text">Поддерживаются форматы JPG, PNG</div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                Распознать текст
+            </button>
+        </form>
+        
+        {% if texts %}
+            <h3>Ваши распознанные тексты:</h3>
+            <div class="list-group">
+                {% for text in texts %}
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Текст от {{ text.created_at|date:"d.m.Y H:i" }}</h5>
+                            <small>
+                                <a href="{% url 'edit_text' text.id %}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+                                <a href="{% url 'delete_text' text.id %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                            </small>
+                        </div>
+                        <p class="mb-1">
+                            <strong>Распознано:</strong> {{ text.recognized_text|truncatechars:100 }}<br>
+                            <strong>Отредактировано:</strong> {{ text.corrected_text|truncatechars:100 }}
+                        </p>
+                        <small>
+                            {% if text.original_image %}
+                                <img src="{{ text.original_image.url }}" alt="Оригинал" class="img-thumbnail" style="max-width: 100px;">
+                            {% endif %}
+                        </small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                У вас пока нет распознанных текстов. Загрузите первое изображение!
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Советы по загрузке:</h5>
+                <ul>
+                    <li>Используйте четкие фотографии</li>
+                    <li>Текст должен быть на светлом фоне</li>
+                    <li>Буквы должны быть достаточно крупными</li>
+                    <li>Избегайте сильных наклонов</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
